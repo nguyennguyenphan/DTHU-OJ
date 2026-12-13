@@ -1,18 +1,20 @@
-@use "vars-common" as *;
+@use "vars" as *;
 
 #user-links {
     top: 0;
     right: 0;
     position: absolute;
-    color: #5c5954;
-    padding-right: 10px;
+    color: $nav_text_muted;
+    padding-right: 16px;
     display: inline-flex;
-    min-height: 100%;
+    height: 100%;
     align-items: center;
+    gap: 6px;
     white-space: nowrap;
 
     a {
-        color: #FFF;
+        color: $nav_text;
+        transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     li {
@@ -20,36 +22,84 @@
     }
 
     & > ul {
-        display: block;
+        display: flex;
+        align-items: center;
         margin: 0;
+        padding: 0;
 
         & > li {
             & > a {
-                display: block;
+                display: inline-flex;
+                align-items: center;
                 padding: 0;
-                height: 100%;
+                height: 38px;
+                border-radius: 10px;
+
+                &:hover {
+                    background: $nav_hover_bg;
+                    color: $brand_primary;
+                }
 
                 & > span {
-                    font-size: 13px;
-                    padding: 10px 10px;
-                    display: block;
+                    font-size: 13.5px;
+                    font-weight: 500;
+                    padding: 6px 10px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
                     white-space: nowrap;
 
                     & > img {
                         vertical-align: middle;
-                        border-radius: $widget_border_radius;
-                        margin-right: 6px;
+                        border-radius: 999px;
+                        border: 2px solid rgba($brand_primary, 0.25);
+                        margin-right: 0;
                     }
 
                     & > span {
                         vertical-align: middle;
-                        color: #eee;
+                        color: $nav_text;
                     }
                 }
             }
 
             & > ul {
-                left: 0;
+                left: auto;
+                right: 0;
+            }
+        }
+    }
+
+    .anon {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+
+        .dthu-nav-login {
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: $nav_text;
+
+            &:hover {
+                background: $nav_hover_bg;
+                color: $brand_primary;
+            }
+        }
+
+        .dthu-nav-signup {
+            padding: 7px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #ffffff !important;
+            background: linear-gradient(135deg, $brand_primary 0%, $brand_primary_dark 100%);
+            box-shadow: 0 2px 8px rgba($brand_primary, 0.28);
+
+            &:hover {
+                background: linear-gradient(135deg, $brand_primary_dark 0%, $brand_primary_darker 100%);
+                box-shadow: 0 4px 12px rgba($brand_primary, 0.38);
+                transform: translateY(-1px);
             }
         }
     }
@@ -61,21 +111,23 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 56px;
-    background: #231f20;
+    height: 58px;
+    background: $nav_bg;
 }
 
 #nav-shadow {
-    height: 3px;
-    background: linear-gradient(rgba(0, 0, 0, 0.5), transparent);
+    height: 1px;
+    background: transparent;
 }
 
 #nav-container {
-    background: #231f20;
-
-    // opacity: 0.77
-    // filter: alpha(opacity=77)
-    height: 100%;
+    background: $nav_bg;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid $nav_border;
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+    height: 58px;
+    position: relative;
 }
 
 nav {
@@ -84,53 +136,80 @@ nav {
     left: 0;
     right: 0;
     z-index: 500;
+    height: 58px;
 
     ul {
-        margin: 0 0 0 -5px;
-        padding: 0 0 0 1%;
-        display: block;
+        margin: 0;
+        padding: 0 0 0 14px;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        gap: 2px;
 
         li {
-            display: inline-block;
-            color: #FFF;
-            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            color: $nav_text;
+            text-transform: none;
             position: relative;
-            font-family: 'Source Sans Pro', sans-serif;
+            font-family: $sans-fonts;
+            height: 100%;
+
             &.home-nav-element a {
-                padding: 0;
-                height: 44px;
+                padding: 4px 8px 4px 4px;
+                height: auto;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 10px;
 
                 &:hover {
+                    background: $nav_hover_bg;
                     border-bottom: none;
-                    padding-top: 0;
-                    padding-bottom: 0;
                 }
             }
 
             a, button {
                 text-decoration: none;
                 vertical-align: middle;
-                color: #FFF;
-                padding: 14px 7px;
-                height: 20px;
-                display: inline-table;
+                color: $nav_text;
+                padding: 8px 11px;
+                height: auto;
+                line-height: 1.3;
+                font-size: 13.5px;
+                font-weight: 600;
+                border-radius: 8px;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: background-color 0.16s ease, color 0.16s ease;
 
                 &:link {
-                    color: #FFF;
+                    color: $nav_text;
                 }
 
                 &:hover {
-                    color: #FFF;
-                    background: rgba(255, 255, 255, 0.25);
+                    color: $brand_primary;
+                    background: $nav_hover_bg;
                     margin: 0;
                 }
 
                 &.active {
-                    color: #FFF;
+                    color: $brand_primary;
+                    background: $nav_active_bg;
+                    border: none;
+                    padding: 8px 11px;
+                    position: relative;
 
-                    border: 5px solid transparent;
-                    border-bottom: 5px solid $highlight_blue;
-                    padding: 9px 2px;
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        left: 10px;
+                        right: 10px;
+                        bottom: 2px;
+                        height: 2.5px;
+                        border-radius: 999px;
+                        background: $brand_primary;
+                    }
                 }
 
                 .nav-expand {
@@ -139,32 +218,53 @@ nav {
             }
 
             ul {
-                padding: 0;
+                padding: 6px;
                 position: absolute;
-                left: 5px;
+                top: calc(100% - 2px);
+                left: 0;
+                height: auto;
                 display: none;
-                color: #fff;
-                background: #231f20;
+                flex-direction: column;
+                align-items: stretch;
+                color: $nav_text;
+                background: $nav_dropdown_bg;
+                border: 1px solid $nav_border;
+                border-radius: 12px;
                 margin: 0 !important;
-                box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
-
-                li {
-                    a.active {
-                        border: none;
-                        border-left: 5px solid $highlight_blue;
-                    }
-                }
+                box-shadow: $nav_dropdown_shadow;
+                min-width: 170px;
+                z-index: 600;
 
                 li {
                     display: block;
+                    height: auto;
+
+                    a.active {
+                        border: none;
+                        color: $brand_primary;
+                        background: $nav_active_bg;
+
+                        &::after {
+                            display: none;
+                        }
+                    }
 
                     a, button {
-                        padding: 8px 20px 8px 8px !important;
-                        font-size: 0.8em;
-                        line-height: 18px;
-                        display: block;
-                        border-left: 4px solid $highlight_blue;
+                        padding: 9px 12px !important;
+                        font-size: 13px;
+                        font-weight: 500;
+                        line-height: 1.35;
+                        display: flex;
+                        align-items: center;
+                        border-left: none;
+                        border-radius: 8px;
                         white-space: nowrap;
+                        color: $nav_text;
+
+                        &:hover {
+                            background: $nav_hover_bg;
+                            color: $brand_primary;
+                        }
                     }
                 }
             }
@@ -174,19 +274,20 @@ nav {
                 text-align: left;
                 border: none;
                 width: 100%;
-                border-radius: 0;
+                border-radius: 8px;
                 height: auto;
+                box-shadow: none;
+                color: $nav_text !important;
+                cursor: pointer;
+
+                &:hover {
+                    background: $nav_hover_bg;
+                    color: $brand_primary !important;
+                }
             }
 
-            &:hover > ul, &:active > ul, &:focus > ul {
-                display: block !important;
-            }
-
-            &.home-nav-element a:hover {
-                border-bottom: 0;
-                padding-top: 0;
-                padding-bottom: 0;
-                background: transparent;
+            &:hover > ul, &:active > ul, &:focus-within > ul {
+                display: flex !important;
             }
         }
     }
@@ -194,12 +295,53 @@ nav {
     .nav-divider {
         width: 1px;
         vertical-align: middle;
-        padding-left: 3px;
+        padding-left: 0;
         display: inline-block;
-        height: 32px;
-        margin-right: 1px;
-        border-right: 3px solid rgba(255, 255, 255, 0.15);
+        height: 22px;
+        margin: 0 4px;
+        border-right: none;
+        background: $nav_divider_color;
     }
+}
+
+.dthu-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.dthu-nav-crest {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 1px;
+    box-shadow: 0 1px 4px rgba($brand_primary, 0.25);
+}
+
+.dthu-nav-wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.dthu-nav-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: $brand_primary;
+}
+
+.dthu-nav-oj {
+    color: $nav_text;
+    font-weight: 700;
+}
+
+.dthu-nav-logo-override {
+    border: none;
+    height: 36px;
+    display: block;
 }
 
 #navicon {
@@ -207,66 +349,81 @@ nav {
 }
 
 @mixin _nav-collapsed {
-    height: 36px;
+    height: 54px;
+
+    #nav-container {
+        height: 54px;
+    }
 
     .hide-on-small {
         display: none;
     }
 
     #navicon {
-        transition-duration: 0.25s;
-        display: block;
-        line-height: 26px;
-        font-size: 2em;
-        color: #FFF;
-        padding: 0 0.25em;
-        margin: 4px 0.25em;
-        white-space: nowrap;
+        transition: color 0.2s ease, background-color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        color: $nav_text;
+        padding: 0;
+        margin: 8px 0 8px 10px;
         float: left;
 
-        &.hover {
-            color: #4db7fe;
-            text-shadow: 0 0 5px $highlight_blue;
-            transition-duration: 0.25s;
+        &:hover, &.hover {
+            color: $brand_primary;
+            background: $nav_hover_bg;
         }
     }
 
     #nav-list {
         display: none;
-        padding: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
         margin: 0;
         position: fixed;
-        top: 36px;
-        background: #231f20;
+        top: 54px;
+        background: $nav_dropdown_bg;
+        border-right: 1px solid $nav_border;
+        box-shadow: $nav_dropdown_shadow;
         bottom: 0;
-        width: 8em;
+        width: 220px;
         left: 0;
+        height: auto;
+        overflow-y: auto;
 
         &.show-list {
-            display: block;
+            display: flex;
         }
 
         li {
             display: block;
+            height: auto;
 
             a {
-                display: block;
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                box-sizing: border-box;
 
                 .nav-expand {
-                    float: right;
-                    display: block;
-                    height: inherit;
-                    margin: (-13px) -7px;
-                    padding: inherit;
+                    display: inline-block;
+                    padding: 0 4px;
                 }
             }
 
             ul {
-                left: 8em;
-                top: 0px;
+                position: static;
+                box-shadow: none;
+                border: none;
+                padding-left: 14px;
+                background: transparent;
 
                 &.show-list {
-                    display: block;
+                    display: flex !important;
                 }
             }
 
@@ -277,7 +434,7 @@ nav {
     }
 
     #user-links > ul > li > a > span {
-        padding: 6px 8px;
+        padding: 4px 8px;
     }
 }
 
@@ -290,9 +447,8 @@ nav {
 nav.nav-overflow {
     @include _nav-collapsed;
 
-    // beats the `display: none !important` from @media not all and (max-width: 760px)
     #nav-list li > ul.show-list {
-        display: block !important;
+        display: flex !important;
     }
 }
 
@@ -314,38 +470,91 @@ nav.nav-overflow {
     }
 }
 
-#user-links #report-issue {
-    margin-right: 10px;
+#user-links .dthu-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 7px;
+    border-radius: 8px;
+    color: $nav_text_muted;
     font-size: 13px;
-    color: #eee;
+    font-weight: 500;
+    transition: background-color 0.16s ease, color 0.16s ease;
 
-    .fa {
-        color: yellow;
-        margin-right: 4px;
+    &:hover {
+        background: $nav_hover_bg;
+        color: $brand_primary;
+    }
+}
+
+#user-links #report-issue {
+    margin-right: 0;
+    font-size: 13px;
+    color: $nav_text_muted;
+
+    svg {
+        color: #f59e0b;
     }
 
-    &:hover span {
-        text-decoration: underline;
+    &:hover {
+        color: $brand_primary;
     }
 }
 
 #user-links #theme-toggle {
     display: inline-flex;
-    margin-right: 8px;
-    padding: 4px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0;
+    padding: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    color: $nav_text_muted;
 
-    // The icons are black strokes; invert them to match the light-grey navbar icons.
-    img {
-        filter: invert(80%);
+    &:hover {
+        background: $nav_hover_bg;
+        color: $brand_primary;
     }
 
-    &:hover img {
-        filter: invert(100%);
-    }
-
-    // Show the icon of the theme a click switches to.
     .theme-icon-light {
         display: none;
+    }
+}
+
+#user-links .dthu-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid $nav_border;
+    background: rgba($brand_primary, 0.05);
+    color: $nav_text;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+
+    .dthu-flag-svg {
+        border-radius: 3px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .dthu-lang-code {
+        line-height: 1;
+    }
+
+    &:hover {
+        background: $nav_hover_bg;
+        border-color: rgba($brand_primary, 0.35);
+        color: $brand_primary;
     }
 }
 
@@ -372,5 +581,21 @@ body[data-theme="dark"] {
 }
 
 #user-links .nav-divider {
-    margin-right: 8px;
+    margin: 0 4px;
+}
+
+#notification-nav > li > a.notification-bell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    color: $nav_text_muted;
+
+    &:hover {
+        background: $nav_hover_bg;
+        color: $brand_primary;
+    }
 }

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Logo Trường Đại học Đồng Tháp">
+  <defs>
+    <!-- Balanced baseline radii so text centers visually inside r=163 blue band -->
+    <path id="dthu-arc-top" d="M 43,200 A 157,157 0 1,1 357,200"/>
+    <path id="dthu-arc-bottom" d="M 32,200 A 168,168 0 1,0 368,200"/>
+    <linearGradient id="dthu-emblem-blue" x1="140" y1="60" x2="255" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0078c8"/>
+      <stop offset="100%" stop-color="#0066b3"/>
+    </linearGradient>
+    <linearGradient id="dthu-emblem-red" x1="145" y1="275" x2="320" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e02424"/>
+      <stop offset="100%" stop-color="#c81e1e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure white circular backing -->
+  <circle cx="200" cy="200" r="197" fill="#ffffff"/>
+
+  <!-- Outer crisp blue ring -->
+  <circle cx="200" cy="200" r="193" stroke="#0072bc" stroke-width="4.5" fill="none"/>
+
+  <!-- Main blue circular text band (r=163, width=42 -> spans 142..184) -->
+  <circle cx="200" cy="200" r="163" stroke="#0072bc" stroke-width="42" fill="none"/>
+
+  <!-- Inner thin blue ring inside white separator -->
+  <circle cx="200" cy="200" r="136" stroke="#0072bc" stroke-width="3.2" fill="none"/>
+
+  <!-- Inner pure white center disk -->
+  <circle cx="200" cy="200" r="133" fill="#ffffff"/>
+
+  <!-- Circular typography centered visually inside the blue ring -->
+  <text fill="#ffffff" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="4.2">
+    <textPath href="#dthu-arc-top" startOffset="50%" text-anchor="middle">ĐẠI HỌC ĐỒNG THÁP</textPath>
+  </text>
+
+  <text fill="#ffffff" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="2.6">
+    <textPath href="#dthu-arc-bottom" startOffset="50%" text-anchor="middle">DONG THAP UNIVERSITY</textPath>
+  </text>
+
+  <!-- Left & right separator dots at 9 and 3 o'clock -->
+  <circle cx="37" cy="200" r="4.8" fill="#ffffff"/>
+  <circle cx="363" cy="200" r="4.8" fill="#ffffff"/>
+
+  <!-- ========================================================= -->
+  <!-- CENTER DTHU SOARING EMBLEM                                -->
+  <!-- ========================================================= -->
+
+  <!-- Right Primary Soaring Plume -->
+  <path d="M 205,274
+           C 202,240 207,208 210,180
+           C 214,142 204,116 184,100
+           L 199,82
+           C 229,96 244,126 243,164
+           C 242,202 228,236 227,274 Z"
+        fill="url(#dthu-emblem-blue)"/>
+
+  <!-- Left Secondary Soaring Plume -->
+  <path d="M 183,274
+           C 181,238 183,204 185,176
+           C 187,154 179,138 166,128
+           L 180,111
+           C 199,123 206,146 203,178
+           C 201,208 197,240 198,274 Z"
+        fill="url(#dthu-emblem-blue)"/>
+
+  <!-- Upper-left angled oval dot matrix (3 clean rows, non-overlapping) -->
+  <g fill="#0072bc">
+    <!-- Row 1 -->
+    <ellipse cx="155" cy="60" rx="2.5" ry="5.8" transform="rotate(-10 155 60)"/>
+    <ellipse cx="163" cy="64" rx="2.5" ry="5.8" transform="rotate(-10 163 64)"/>
+    <ellipse cx="171" cy="68" rx="2.6" ry="6.0" transform="rotate(-10 171 68)"/>
+    <ellipse cx="179" cy="72" rx="2.7" ry="6.2" transform="rotate(-10 179 72)"/>
+    <ellipse cx="187" cy="76" rx="2.8" ry="6.4" transform="rotate(-10 187 76)"/>
+    <ellipse cx="195" cy="81" rx="2.9" ry="6.6" transform="rotate(-10 195 81)"/>
+    <!-- Row 2 -->
+    <ellipse cx="155" cy="76" rx="2.5" ry="5.8" transform="rotate(-10 155 76)"/>
+    <ellipse cx="163" cy="80" rx="2.5" ry="5.8" transform="rotate(-10 163 80)"/>
+    <ellipse cx="171" cy="84" rx="2.6" ry="6.0" transform="rotate(-10 171 84)"/>
+    <ellipse cx="179" cy="88" rx="2.7" ry="6.2" transform="rotate(-10 179 88)"/>
+    <ellipse cx="187" cy="93" rx="2.8" ry="6.4" transform="rotate(-10 187 93)"/>
+    <ellipse cx="195" cy="98" rx="2.9" ry="6.6" transform="rotate(-10 195 98)"/>
+    <!-- Row 3 -->
+    <ellipse cx="155" cy="92" rx="2.5" ry="5.8" transform="rotate(-10 155 92)"/>
+    <ellipse cx="163" cy="96" rx="2.6" ry="6.0" transform="rotate(-10 163 96)"/>
+    <ellipse cx="171" cy="100" rx="2.7" ry="6.2" transform="rotate(-10 171 100)"/>
+    <ellipse cx="179" cy="105" rx="2.8" ry="6.4" transform="rotate(-10 179 105)"/>
+    <ellipse cx="187" cy="110" rx="2.9" ry="6.6" transform="rotate(-10 187 110)"/>
+    <ellipse cx="195" cy="115" rx="3.0" ry="6.8" transform="rotate(-10 195 115)"/>
+  </g>
+
+  <!-- Mid-left architectural striped wing bars (cleanly below dots) -->
+  <g fill="#0072bc">
+    <polygon points="154,116 184,132 182,141 154,127"/>
+    <polygon points="154,131 182,146 180,155 154,142"/>
+    <polygon points="154,146 180,160 178,169 154,157"/>
+    <polygon points="154,161 178,173 176,182 154,171"/>
+  </g>
+  <line x1="168" y1="122" x2="166" y2="179" stroke="#ffffff" stroke-width="2.2"/>
+
+  <!-- Bottom Crimson Red Sweeping Ribbon -->
+  <path d="M 146,274
+           C 202,276 266,272 318,256
+           L 304,284
+           C 256,294 196,295 140,293 Z"
+        fill="url(#dthu-emblem-red)"/>
+
+  <!-- Bottom Blue Sweeping River Ribbon -->
+  <path d="M 100,291
+           C 158,295 218,295 268,291
+           L 256,306
+           C 206,309 150,309 94,307 Z"
+        fill="#0072bc"/>
+</svg>

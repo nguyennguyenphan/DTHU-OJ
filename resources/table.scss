@@ -9,34 +9,43 @@
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 0.5em;
-    background: rgba($color_primary100, 0.01);
-    backdrop-filter: blur(3px);
+    margin-bottom: 0.75em;
+    background: $card_bg;
+    border-radius: $table_header_rounding;
+    overflow: hidden;
 
     &.striped tr:nth-child(2n) {
-        background: rgba($color_primary100, 0.03);
+        background: rgba($brand_primary, 0.03);
+    }
+
+    tbody tr {
+        transition: background-color 0.14s ease;
+
+        &:hover {
+            background: rgba($brand_primary, 0.055);
+        }
     }
 
     th {
-        height: 2em;
-        color: $color_primary0;
-        background-color: $color_primary75;
-        border-color: $color_primary50;
+        height: 2.5em;
+        color: $table_header_text;
+        background-color: $table_header_bg;
+        border-color: $table_header_border;
         border-width: 0 1px 1px 0;
         border-style: solid;
-        padding: 4px 10px;
+        padding: 8px 12px;
         vertical-align: middle;
         text-align: center;
         white-space: nowrap;
         font-weight: 600;
-        font-size: 1.1em;
+        font-size: 0.95em;
     }
 
     td {
         border-color: $color_primary25;
         border-width: 0 1px 1px 0;
         border-style: solid;
-        padding: 7px 5px;
+        padding: 9px 10px;
         vertical-align: middle;
         text-align: center;
     }

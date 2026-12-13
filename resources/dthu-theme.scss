@@ -1,0 +1,627 @@
+@use "vars" as *;
+
+// =========================================================================
+// DTHU ONLINE JUDGE — MODERN THEME & SVG HERO BANNER
+// Primary Brand Color: #3c89fe (Dong Thap University Blue)
+// =========================================================================
+
+.dthu-svg-icon {
+    display: inline-block;
+    vertical-align: -0.15em;
+    flex-shrink: 0;
+}
+
+// -------------------------------------------------------------------------
+// 1. DTHU SVG HERO BANNER (Inspired by banner.jpg, Light + Dark native SVG)
+// -------------------------------------------------------------------------
+.dthu-hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 204px;
+    background: $banner_bg;
+    border-bottom: 1px solid $banner_border;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.dthu-hero-svg {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    display: block;
+}
+
+.dthu-hero-svg-left {
+    left: 0;
+    width: 360px;
+}
+
+.dthu-hero-svg-right {
+    right: 0;
+    width: 520px;
+}
+
+.dthu-svg-cut-stroke {
+    stroke: $banner_bg;
+}
+
+.dthu-hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 310px 24px 58px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    box-sizing: border-box;
+}
+
+.dthu-hero-emblem {
+    flex-shrink: 0;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 4px;
+    box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.94),
+        0 10px 28px rgba($brand_primary, 0.24),
+        0 2px 8px rgba(15, 23, 42, 0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+
+    img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: contain;
+        display: block;
+    }
+
+    &:hover {
+        transform: translateY(-2px) scale(1.03);
+        box-shadow:
+            0 0 0 4px rgba(255, 255, 255, 0.98),
+            0 14px 34px rgba($brand_primary, 0.34),
+            0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+}
+
+.dthu-hero-text {
+    flex: 1;
+    min-width: 0;
+    padding-left: 14px;
+}
+
+.dthu-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: $banner_badge_bg;
+    border: 1px solid $banner_badge_border;
+    color: $banner_badge_text;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+}
+
+.dthu-hero-title {
+    font-family: $sans-fonts;
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.16;
+    margin: 0 0 6px 0;
+    color: $banner_title_color;
+}
+
+.dthu-brand-accent {
+    background: linear-gradient(135deg, #3c89fe 0%, #0ea5e9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.dthu-hero-subtitle {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 400;
+    color: $banner_subtitle_color;
+    line-height: 1.5;
+}
+
+.dthu-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.dthu-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+}
+
+.dthu-hero-btn-primary {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, $brand_primary 0%, $brand_primary_dark 100%);
+    box-shadow: 0 4px 14px rgba($brand_primary, 0.30);
+
+    &:hover {
+        color: #ffffff !important;
+        background: linear-gradient(135deg, $brand_primary_dark 0%, $brand_primary_darker 100%);
+        transform: translateY(-1.5px);
+        box-shadow: 0 6px 20px rgba($brand_primary, 0.40);
+    }
+}
+
+.dthu-hero-btn-secondary {
+    color: $brand_primary !important;
+    background: $card_bg;
+    border: 1.5px solid rgba($brand_primary, 0.28);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+    &:hover {
+        color: $brand_primary_dark !important;
+        background: rgba($brand_primary, 0.08);
+        border-color: rgba($brand_primary, 0.50);
+        transform: translateY(-1.5px);
+    }
+}
+
+@media (max-width: 1120px) {
+    .dthu-hero-svg-right {
+        width: 400px;
+    }
+
+    .dthu-hero-inner {
+        padding: 22px 210px 22px 34px;
+        gap: 22px;
+    }
+}
+
+@media (max-width: 820px) {
+    .dthu-hero-banner {
+        min-height: 165px;
+    }
+
+    .dthu-hero-svg-left {
+        width: 240px;
+        opacity: 0.7;
+    }
+
+    .dthu-hero-svg-right {
+        width: 260px;
+        opacity: 0.45;
+    }
+
+    .dthu-hero-inner {
+        flex-wrap: wrap;
+        padding: 18px 16px;
+        gap: 14px;
+    }
+
+    .dthu-hero-emblem {
+        width: 78px;
+        height: 78px;
+    }
+
+    .dthu-hero-text {
+        padding-left: 0;
+    }
+}
+
+// -------------------------------------------------------------------------
+// 2. MODERNIZED BUTTONS, INPUTS, TABS, SIDEBOXES, CARDS, BLOG POSTS
+// -------------------------------------------------------------------------
+h2 {
+    font-weight: 700;
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+    color: $color_primary90;
+}
+
+h3 {
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+}
+
+h4 {
+    font-weight: 600;
+}
+
+hr {
+    border-bottom: 1px solid $color_primary25;
+    margin: 14px 0 18px;
+}
+
+.button,
+button,
+input[type=submit] {
+    font-family: $sans-fonts;
+    font-weight: 600;
+    background: linear-gradient(135deg, $brand_primary 0%, $brand_primary_dark 100%);
+    border-radius: 8px;
+    padding: 8px 16px;
+    box-shadow: 0 2px 8px rgba($brand_primary, 0.24);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+
+    &:hover {
+        background: linear-gradient(135deg, $brand_primary_dark 0%, $brand_primary_darker 100%);
+        box-shadow: 0 4px 14px rgba($brand_primary, 0.34);
+    }
+
+    &:active {
+        transform: translateY(0.5px);
+        background: $brand_primary_darker;
+    }
+}
+
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=number],
+input[type=url],
+textarea,
+select {
+    font-family: $sans-fonts;
+    border-radius: 8px;
+    border: 1px solid $color_primary25;
+    padding: 7px 11px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+    &:hover {
+        border-color: rgba($brand_primary, 0.6);
+        box-shadow: 0 0 0 3px rgba($brand_primary, 0.08);
+    }
+
+    &:focus {
+        border-color: $brand_primary;
+        box-shadow: 0 0 0 3px rgba($brand_primary, 0.18);
+        outline: none;
+    }
+}
+
+code, pre, tt, kbd, samp {
+    font-family: $monospace-fonts;
+}
+
+// Modern Sidebox Cards (applies to blog sidebar, problem filter sidebar, etc.)
+.sidebox {
+    border-radius: 12px;
+    padding: 0 !important;
+    margin-bottom: 18px;
+    padding-bottom: 0 !important;
+}
+
+.sidebox:not(.blog-content) {
+    background: $card_bg;
+    border: 1px solid $color_primary25;
+    border-radius: 12px;
+    box-shadow: $card_shadow;
+    overflow: hidden;
+
+    > h3 {
+        margin: 0;
+        background: $sidebox_header_bg;
+        color: $sidebox_header_text;
+        border-radius: 0;
+        padding: 11px 14px;
+        font-size: 0.98rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+
+        .fa,
+        .dthu-svg-icon {
+            color: rgba(255, 255, 255, 0.92);
+            float: none;
+            margin: 0;
+        }
+    }
+
+    > .sidebox-content {
+        margin: 0;
+        border: none;
+        padding: 12px 14px;
+    }
+}
+
+// Match range slider (e.g. problem point filter) to #3c89fe
+.noUi-connect {
+    background: $brand_primary !important;
+}
+
+// Modern Tabs
+.tabs {
+    border-bottom: 2px solid $color_primary25;
+    margin-bottom: 16px;
+    align-items: flex-end;
+
+    ul {
+        display: inline-flex;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+
+        li.tab {
+            a, span {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 9px 14px;
+                border-radius: 9px 9px 0 0;
+                font-weight: 600;
+                font-size: 14px;
+                color: $color_primary66;
+                border: 1px solid transparent;
+                border-bottom: none;
+                transition: color 0.16s ease, background-color 0.16s ease;
+
+                &:hover {
+                    color: $brand_primary;
+                    background: rgba($brand_primary, 0.06);
+                }
+            }
+
+            &.active {
+                a, span {
+                    color: $brand_primary;
+                    background: $color_pageBg;
+                    border-color: $color_primary25;
+                    box-shadow: inset 0 2.5px 0 $brand_primary;
+                }
+            }
+        }
+    }
+}
+
+// Modern Blog Feed Cards
+.blog-content {
+    .post {
+        margin: 0 0 20px 0;
+        padding: 20px 22px;
+        background: $card_bg;
+        border: 1px solid $color_primary25;
+        border-radius: 14px;
+        box-shadow: $card_shadow;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:first-child {
+            margin-top: 0.4em;
+        }
+
+        &:hover {
+            border-color: rgba($brand_primary, 0.35);
+            box-shadow: 0 6px 22px rgba($brand_primary, 0.08);
+        }
+
+        .title {
+            font-weight: 700;
+            font-size: 1.45rem;
+            line-height: 1.3;
+            margin-bottom: 4px;
+
+            a {
+                color: $color_primary90;
+                transition: color 0.16s ease;
+
+                &:hover {
+                    color: $brand_primary;
+                }
+            }
+        }
+
+        .blog-body {
+            border-left: 3.5px solid rgba($brand_primary, 0.55);
+            margin: 14px 0;
+            padding: 2px 0 2px 16px;
+            line-height: 1.65;
+        }
+
+        .meta {
+            margin: 14px 0 0;
+            padding: 10px 14px;
+            border: 1px solid $color_primary25;
+            background: $color_primary5;
+            border-radius: 10px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            .meta-left,
+            .meta-right {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .meta-item {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                color: $color_primary66;
+            }
+        }
+    }
+}
+
+.dthu-vote-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 10px;
+    background: $color_primary5;
+    border: 1px solid $color_primary25;
+    min-width: 34px;
+
+    .dthu-vote-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 24px;
+        border-radius: 6px;
+        color: $color_primary50;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+            background: rgba($brand_primary, 0.12);
+            color: $brand_primary;
+        }
+
+        &.voted {
+            color: $brand_primary;
+            background: rgba($brand_primary, 0.14);
+        }
+    }
+
+    .comment-score {
+        font-size: 13px;
+        font-weight: 700;
+        color: $color_primary75;
+        line-height: 1.2;
+    }
+}
+
+// Pagination modernization
+.pagination > li > a,
+.pagination > li > span {
+    background-color: $card_bg;
+    color: $color_primary75;
+    border-color: $color_primary25;
+    padding: 6px 13px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+
+    &:hover {
+        background-color: rgba($brand_primary, 0.08);
+        color: $brand_primary;
+        border-color: rgba($brand_primary, 0.35);
+    }
+}
+
+.pagination > .active-page > a,
+.pagination > .active-page > span {
+    background: linear-gradient(135deg, $brand_primary 0%, $brand_primary_dark 100%);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+// RSS / Atom sleek badges
+.rssatom {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+
+    .dthu-rss-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba($brand_primary, 0.09);
+        color: $brand_primary;
+        font-weight: 600;
+        font-size: 11.5px;
+
+        &:hover {
+            background: rgba($brand_primary, 0.18);
+        }
+    }
+}
+
+// Unread notification banner
+.unread-notification-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 10px;
+    padding: 11px 16px;
+}
+
+// Modern Footer
+.dthu-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1240px;
+    margin: 0 auto;
+    font-size: 13px;
+    color: $color_primary50;
+}
+
+.dthu-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: $color_primary75;
+
+    img {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+    }
+}
+
+.dthu-footer-links {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: $color_primary50;
+        font-weight: 500;
+        transition: color 0.16s ease;
+
+        &:hover {
+            color: $brand_primary;
+        }
+    }
+}
+
+@media (max-width: 720px) {
+    .dthu-footer-inner {
+        justify-content: center;
+        text-align: center;
+    }
+}

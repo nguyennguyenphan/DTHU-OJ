@@ -1,31 +1,45 @@
 {% set logged_in = request.user.is_authenticated %}
 {% set profile = request.profile if logged_in else None %}
 <section class="{% if post.sticky %}sticky {% endif %}post" id="post-{{ post.id }}">
-    <div style="display: flex; gap: 0.5em;">
-        <div class="vote">
+    <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div class="vote dthu-vote-box">
             {% if logged_in %}
                 <a href="javascript:blog_upvote({{ post.id }})"
-                class="upvote-link fa fa-chevron-up fa-fw{% if post.vote_score == 1 %} voted{% endif %}"></a>
+                class="upvote-link dthu-vote-btn{% if post.vote_score == 1 %} voted{% endif %}" title="{{ _('Upvote') }}">
+                    <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                </a>
             {% else %}
                 <a href="javascript:alert({{ _('Please log in to vote')|htmltojs }})" title="{{ _('Please log in to vote') }}"
-                class="upvote-link fa fa-chevron-up fa-fw"></a>
+                class="upvote-link dthu-vote-btn">
+                    <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                </a>
             {% endif %}
-            <br>
             <div id="post-score" class="comment-score">{{ post.score }}</div>
             {% if logged_in %}
                 <a href="javascript:blog_downvote({{ post.id }})"
-                class="downvote-link fa fa-chevron-down fa-fw{% if post.vote_score == -1 %} voted{% endif %}"></a>
+                class="downvote-link dthu-vote-btn{% if post.vote_score == -1 %} voted{% endif %}" title="{{ _('Downvote') }}">
+                    <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </a>
             {% else %}
                 <a href="javascript:alert({{ _('Please log in to vote')|htmltojs }})" title="{{ _('Please log in to vote') }}"
-                class="downvote-link fa fa-chevron-down fa-fw"></a>
+                class="downvote-link dthu-vote-btn">
+                    <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </a>
             {% endif %}
         </div>
-        <div>
+        <div style="flex: 1; min-width: 0;">
             <h2 class="title">
-                <a href="{{ url('blog_post', post.id, post.slug) }}">{% if not post.visible %}<i class="fa fa-lock" style="color: red"></i> {% endif %}{{ post.title }}</a>
+                <a href="{{ url('blog_post', post.id, post.slug) }}">
+                    {% if not post.visible %}
+                        <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    {% endif %}
+                    {{ post.title }}
+                </a>
             </h2>
             <span class="time">
-                {%- if post.sticky %}<i title="Sticky" class="fa fa-star fa-fw"></i>{% endif -%}
+                {%- if post.sticky %}
+                    <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="#3c89fe" stroke="#3c89fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" title="Sticky" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {% endif -%}
                 {% with authors=post.authors.all() %}
                     {%- if authors -%}
                         <span class="post-authors">{{ link_users(authors) }}</span>
@@ -46,24 +60,27 @@
         {%- endif -%}
     </div>
     <div class="meta">
-        <div class="time">
-            <i class="fa fa-user"></i>
-            {% with authors=post.authors.all() %}
-                {%- if authors -%}
-                    {{ link_users(authors) }}
-                {%- endif -%}
-            {% endwith %}
-            <div style="float: right">
-                <i class="fa fa-clock-o"></i>
+        <span class="meta-left">
+            <span class="meta-item">
+                <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                {% with authors=post.authors.all() %}
+                    {%- if authors -%}
+                        {{ link_users(authors) }}
+                    {%- endif -%}
+                {% endwith %}
+            </span>
+        </span>
+        <span class="meta-right">
+            <span class="meta-item">
+                <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 {{ relative_time(post.publish_on, abs=_('o{time}'), rel=_('{time}')) -}}
-                <span class="comment-data">
-                    <a href="{{ url('blog_post', post.id, post.slug) }}#comments" class="comment-count-link">
-                        <i class="fa fa-comments comment-icon"></i><span class="comment-count">
-                            {{- post_comment_counts[post.id] or 0 -}}
-                        </span>
-                    </a>
-                </span>
-            </div>
-        </div>
+            </span>
+            <span class="comment-data">
+                <a href="{{ url('blog_post', post.id, post.slug) }}#comments" class="comment-count-link meta-item">
+                    <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span class="comment-count">{{- post_comment_counts[post.id] or 0 -}}</span>
+                </a>
+            </span>
+        </span>
     </div>
 </section>

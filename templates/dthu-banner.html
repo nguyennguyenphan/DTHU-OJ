@@ -1,0 +1,200 @@
+<header class="dthu-hero-banner" aria-label="DTHU Online Judge">
+    <!-- Left Geometric SVG Motif (Opaque gradients only -> zero Skia GPU rect artifacts) -->
+    <svg class="dthu-hero-svg dthu-hero-svg-left" viewBox="0 0 360 220" preserveAspectRatio="xMinYMid slice" fill="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="dthu-left-top" x1="20" y1="0" x2="255" y2="130" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1a6ef2"/>
+                <stop offset="55%" stop-color="#3c89fe"/>
+                <stop offset="100%" stop-color="#22c4ff"/>
+            </linearGradient>
+            <linearGradient id="dthu-left-main" x1="-15" y1="40" x2="175" y2="215" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1866e8"/>
+                <stop offset="55%" stop-color="#3c89fe"/>
+                <stop offset="100%" stop-color="#1cb9ff"/>
+            </linearGradient>
+            <linearGradient id="dthu-left-bevel" x1="15" y1="210" x2="170" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38d4ff"/>
+                <stop offset="100%" stop-color="#3c89fe"/>
+            </linearGradient>
+            <linearGradient id="dthu-peak-left" x1="125" y1="186" x2="215" y2="225" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3c89fe"/>
+                <stop offset="100%" stop-color="#22c4ff"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Upper diagonal ribbon -->
+        <path d="M 36 -8 L 246 -8 L 152 88 C 142 98 126 98 116 88 L 36 -8 Z" fill="url(#dthu-left-top)"/>
+
+        <!-- Left folded chevron with bright cyan edge bevel -->
+        <path d="M -18 6 L 144 140 C 158 152 158 172 144 184 L 92 228 L -18 228 Z" fill="url(#dthu-left-bevel)"/>
+        <path d="M -18 4 L 128 126 C 142 138 142 158 128 170 L 70 228 L -18 228 Z" fill="url(#dthu-left-main)"/>
+
+        <!-- Seamless theme-aware diagonal separation channel -->
+        <line x1="18" y1="-8" x2="120" y2="94" class="dthu-svg-cut-stroke" stroke-width="10" stroke-linecap="round"/>
+
+        <!-- Lower-left subtle rounded geometric peak (positioned clear of CTA buttons) -->
+        <path d="M 118 226 L 160 190 C 168 183 180 183 188 190 L 230 226 Z" fill="url(#dthu-peak-left)"/>
+    </svg>
+
+    <!-- Right Expanded Organic SVG Motif (Flat fill-opacity for soft waves + opaque gradients for bold wings -> 100% glitch-free in Light & Dark) -->
+    <svg class="dthu-hero-svg dthu-hero-svg-right" viewBox="0 0 560 220" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+        <defs>
+            <!-- Primary deep azure soaring curve (100% opaque) -->
+            <linearGradient id="dthu-right-bold" x1="300" y1="220" x2="545" y2="45" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0b66d8"/>
+                <stop offset="52%" stop-color="#2275f5"/>
+                <stop offset="100%" stop-color="#3c89fe"/>
+            </linearGradient>
+
+            <!-- Secondary royal-blue lower wing (100% opaque) -->
+            <linearGradient id="dthu-right-wing2" x1="395" y1="220" x2="560" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#145dd9"/>
+                <stop offset="100%" stop-color="#3c89fe"/>
+            </linearGradient>
+
+            <!-- Bottom-right peak (100% opaque) -->
+            <linearGradient id="dthu-peak-right" x1="165" y1="184" x2="265" y2="225" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3c89fe"/>
+                <stop offset="100%" stop-color="#22c4ff"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Subtle floating micro-dots in the airy space -->
+        <g fill="#3c89fe" fill-opacity="0.14">
+            <circle cx="96" cy="46" r="2.8"/>
+            <circle cx="118" cy="46" r="2.8"/>
+            <circle cx="140" cy="46" r="2.8"/>
+            <circle cx="118" cy="68" r="2.8"/>
+            <circle cx="140" cy="68" r="2.8"/>
+            <circle cx="162" cy="68" r="2.8"/>
+            <circle cx="140" cy="90" r="2.8"/>
+            <circle cx="162" cy="90" r="2.8"/>
+        </g>
+
+        <!-- Layer 1: Wide sweeping atmospheric wave (flat color + fill-opacity -> crisp organic curve, zero box) -->
+        <path d="M 104 226
+                 C 146 146 212 82 296 38
+                 C 362 4 442 -10 568 -10
+                 L 568 226 Z"
+              fill="#3c89fe" fill-opacity="0.09"/>
+
+        <!-- Layer 2: Secondary soft sky-blue flowing plume (flat color + fill-opacity -> smooth curve, zero box) -->
+        <path d="M 246 226
+                 C 238 164 256 106 300 64
+                 C 338 28 398 2 482 -10
+                 L 568 -10 L 568 226 Z"
+              fill="#38bdf8" fill-opacity="0.19"/>
+
+        <!-- Layer 3: Lower-right subtle rounded peak (100% opaque gradient, crisp triangle) -->
+        <path d="M 164 226 L 208 188 C 216 181 228 181 236 188 L 280 226 Z"
+              fill="url(#dthu-peak-right)"/>
+
+        <!-- Layer 4: Bold soaring primary curve (left wing of DTHU crest) -->
+        <path d="M 326 226
+                 C 314 176 318 134 344 98
+                 C 366 68 402 48 456 32
+                 C 430 76 416 118 416 164
+                 C 416 188 420 208 426 226 Z"
+              fill="url(#dthu-right-bold)"/>
+
+        <!-- Layer 5: Second sweeping lower-right wing -->
+        <path d="M 436 226
+                 C 430 184 438 148 464 124
+                 C 488 102 522 90 568 80
+                 L 568 226 Z"
+              fill="url(#dthu-right-wing2)"/>
+
+        <!-- Smooth theme-aware separation curve between the two wings -->
+        <path d="M 426 226 C 418 178 428 138 458 112 C 484 89 520 76 568 66"
+              class="dthu-svg-cut-stroke" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+        <!-- Crisp angled white architectural grid lines over the lower-right wing -->
+        <g stroke="#ffffff" stroke-opacity="0.72" stroke-width="2.4" stroke-linecap="round">
+            <path d="M 452 152 Q 505 130 564 114"/>
+            <path d="M 448 170 Q 505 148 564 132"/>
+            <path d="M 448 188 Q 505 166 564 150"/>
+            <path d="M 452 206 Q 508 184 564 168"/>
+            <path d="M 476 132 Q 486 176 498 224" stroke-opacity="0.45" stroke-width="2"/>
+            <path d="M 508 120 Q 518 168 530 224" stroke-opacity="0.45" stroke-width="2"/>
+            <path d="M 538 110 Q 548 160 558 224" stroke-opacity="0.45" stroke-width="2"/>
+        </g>
+
+        <!-- Layer 6: Upper airy sky-blue oval dot matrix soaring along the top-right curve -->
+        <g fill="#38bdf8">
+            <ellipse cx="446" cy="24" rx="4.2" ry="8.5" transform="rotate(-14 446 24)" fill-opacity="0.45"/>
+            <ellipse cx="464" cy="18" rx="4.4" ry="8.8" transform="rotate(-14 464 18)" fill-opacity="0.55"/>
+            <ellipse cx="482" cy="12" rx="4.6" ry="9.2" transform="rotate(-14 482 12)" fill-opacity="0.62"/>
+            <ellipse cx="500" cy="6" rx="4.8" ry="9.5" transform="rotate(-14 500 6)" fill-opacity="0.68"/>
+            <ellipse cx="456" cy="48" rx="4.2" ry="8.5" transform="rotate(-14 456 48)" fill-opacity="0.52"/>
+            <ellipse cx="474" cy="42" rx="4.4" ry="8.8" transform="rotate(-14 474 42)" fill-opacity="0.62"/>
+            <ellipse cx="492" cy="36" rx="4.6" ry="9.2" transform="rotate(-14 492 36)" fill-opacity="0.70"/>
+            <ellipse cx="510" cy="30" rx="4.8" ry="9.5" transform="rotate(-14 510 30)" fill-opacity="0.75"/>
+            <ellipse cx="528" cy="24" rx="4.8" ry="9.5" transform="rotate(-14 528 24)" fill-opacity="0.75"/>
+            <ellipse cx="546" cy="18" rx="4.8" ry="9.5" transform="rotate(-14 546 18)" fill-opacity="0.70"/>
+        </g>
+
+        <!-- Layer 7: Mid vibrant cobalt-blue oval dot matrix -->
+        <g fill="#2275f5">
+            <ellipse cx="450" cy="76" rx="3.8" ry="7.8" transform="rotate(-12 450 76)" fill-opacity="0.72"/>
+            <ellipse cx="466" cy="70" rx="4.0" ry="8.2" transform="rotate(-12 466 70)" fill-opacity="0.82"/>
+            <ellipse cx="482" cy="64" rx="4.2" ry="8.4" transform="rotate(-12 482 64)" fill-opacity="0.88"/>
+            <ellipse cx="498" cy="58" rx="4.2" ry="8.5" transform="rotate(-12 498 58)" fill-opacity="0.92"/>
+            <ellipse cx="514" cy="52" rx="4.3" ry="8.6" transform="rotate(-12 514 52)" fill-opacity="0.95"/>
+            <ellipse cx="530" cy="46" rx="4.3" ry="8.6" transform="rotate(-12 530 46)" fill-opacity="0.95"/>
+            <ellipse cx="546" cy="40" rx="4.3" ry="8.6" transform="rotate(-12 546 40)" fill-opacity="0.90"/>
+            <ellipse cx="460" cy="98" rx="3.8" ry="7.6" transform="rotate(-12 460 98)" fill-opacity="0.78"/>
+            <ellipse cx="476" cy="92" rx="4.0" ry="8.0" transform="rotate(-12 476 92)" fill-opacity="0.86"/>
+            <ellipse cx="492" cy="86" rx="4.1" ry="8.2" transform="rotate(-12 492 86)" fill-opacity="0.92"/>
+            <ellipse cx="508" cy="80" rx="4.2" ry="8.4" transform="rotate(-12 508 80)" fill-opacity="0.95"/>
+            <ellipse cx="524" cy="74" rx="4.2" ry="8.4" transform="rotate(-12 524 74)" fill-opacity="0.95"/>
+            <ellipse cx="540" cy="68" rx="4.2" ry="8.4" transform="rotate(-12 540 68)" fill-opacity="0.92"/>
+        </g>
+
+        <!-- Delicate 4-point sparkle stars -->
+        <path d="M 378 148 Q 379 162 393 163 Q 379 164 378 178 Q 377 164 363 163 Q 377 162 378 148 Z"
+              fill="#ffffff" fill-opacity="0.48"/>
+        <path d="M 284 96 Q 284.6 104 292.5 104.5 Q 284.6 105 284 113 Q 283.4 105 275.5 104.5 Q 283.4 104 284 96 Z"
+              fill="#3c89fe" fill-opacity="0.34"/>
+    </svg>
+
+    <div class="dthu-hero-inner">
+        <a class="dthu-hero-emblem" href="{{ url('home') }}" title="Trường Đại học Đồng Tháp — DTHU OJ">
+            <img src="{{ static('icons/dthu-logo.svg') }}" alt="Logo Đại học Đồng Tháp" width="110" height="110">
+        </a>
+        <div class="dthu-hero-text">
+            <div class="dthu-hero-badge">
+                <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+                <span>TRƯỜNG ĐẠI HỌC ĐỒNG THÁP &bull; DONG THAP UNIVERSITY</span>
+            </div>
+            <h1 class="dthu-hero-title">
+                <span class="dthu-brand-accent">DTHU</span> Online Judge
+            </h1>
+            <p class="dthu-hero-subtitle">
+                Hệ thống luyện tập và chấm bài lập trình trực tuyến &mdash; Đại học Đồng Tháp
+            </p>
+            <div class="dthu-hero-actions">
+                <a href="{{ url('problem_list') }}" class="dthu-hero-btn dthu-hero-btn-primary">
+                    <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                    <span>{% if LANGUAGE_CODE == 'vi' %}Danh sách bài{% else %}Problems{% endif %}</span>
+                </a>
+                <a href="{{ url('contest_list') }}" class="dthu-hero-btn dthu-hero-btn-secondary">
+                    <svg class="dthu-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                        <path d="M4 22h16"/>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                        <path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                    </svg>
+                    <span>{{ _('Contests') }}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
